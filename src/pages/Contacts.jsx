@@ -24,6 +24,7 @@ export default function Contacts() {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [currentContact, setCurrentContact] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formError, setFormError] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
 
   // Form state
@@ -77,12 +78,38 @@ export default function Contacts() {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    const nextValue = name === 'phonenumber' ? value.replace(/\D/g, '').slice(0, 10) : value;
+    setFormError('');
+    setFormData(prev => ({ ...prev, [name]: nextValue }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name) return;
+    setFormError('');
+
+    if (!formData.name.trim()) {
+      setFormError('Full name is required.');
+      return;
+    }
+
+    if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      setFormError('Please enter a valid email address.');
+      return;
+    }
+
+    if (formData.phonenumber) {
+      if (!/^\d{10}$/.test(formData.phonenumber)) {
+        setFormError('Phone number must be exactly 10 digits.');
+        return;
+      }
+      const isDuplicate = contacts.some(
+        (c) => (c.phonenumber || '').replace(/\D/g, '') === formData.phonenumber && c.id !== currentContact?.id
+      );
+      if (isDuplicate) {
+        setFormError('A contact with this phone number already exists.');
+        return;
+      }
+    }
 
     try {
       setIsSubmitting(true);
@@ -282,8 +309,13 @@ export default function Contacts() {
             </div>
             
             <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-4">
+              {formError && (
+                <div className="p-3 rounded-xl bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 text-sm font-medium">
+                  {formError}
+                </div>
+              )}
               <div>
-                <label className="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-1.5">Full Name *</label>
+                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1.5">Full Name *</label>
                 <input 
                   type="text" 
                   name="name"
@@ -291,41 +323,43 @@ export default function Contacts() {
                   value={formData.name}
                   onChange={handleInputChange}
                   placeholder="e.g. John Doe"
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-sm font-medium"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-sm font-medium"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-1.5">Email Address</label>
+                <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1.5">Email Address</label>
                 <input 
                   type="email" 
                   name="email"
                   value={formData.email}
                   onChange={handleInputChange}
                   placeholder="john@example.com"
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-sm font-medium"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-sm font-medium"
                 />
               </div>
 
               <div className="flex gap-4">
                 <div className="flex-1">
-                  <label className="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-1.5">Phone Number</label>
+                  <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1.5">Phone Number</label>
                   <input 
-                    type="text" 
+                    type="tel" 
+                    inputMode="numeric"
+                    maxLength={10}
                     name="phonenumber"
                     value={formData.phonenumber}
                     onChange={handleInputChange}
-                    placeholder="+1 (555) 000-0000"
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-sm font-medium"
+                    placeholder="10-digit number"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-sm font-medium"
                   />
                 </div>
                 <div className="w-1/3">
-                  <label className="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-1.5">Role</label>
+                  <label className="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1.5">Role</label>
                   <select 
                     name="role"
                     value={formData.role}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-sm font-medium bg-white"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all text-sm font-medium"
                   >
                     <option value="customer">Customer</option>
                     <option value="lead">Lead</option>

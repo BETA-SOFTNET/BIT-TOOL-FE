@@ -164,18 +164,28 @@ export default function Notes() {
   });
 
   const handleSaveNote = () => {
-    if (newNote.title.trim() || newNote.content.trim()) {
-      createMutation.mutate(newNote);
-    } else {
+    if (newNote.title.trim() && newNote.content.trim()) {
+      createMutation.mutate({
+        ...newNote,
+        title: newNote.title.trim(),
+        content: newNote.content.trim()
+      });
+    } else if (!newNote.title.trim() && !newNote.content.trim()) {
       setIsTakingNote(false);
+    } else {
+      alert('Please enter both a title and content for the note.');
     }
   };
 
   const handleSaveEdit = () => {
     if (editingNote) {
+      if (!editingNote.title?.trim() || !editingNote.content?.trim()) {
+        alert('Please enter both a title and content for the note.');
+        return;
+      }
       updateMutation.mutate({ 
         id: editingNote.id, 
-        data: { title: editingNote.title, content: editingNote.content } 
+        data: { title: editingNote.title.trim(), content: editingNote.content.trim() } 
       });
       setEditingNote(null);
     }
