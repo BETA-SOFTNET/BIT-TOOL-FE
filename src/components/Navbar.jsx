@@ -302,6 +302,28 @@ export default function Navbar({ toggleMobileMenu }) {
     window.location.reload();
   };
 
+  const handleSignOutSingle = (index = activeAccountIndex) => {
+    const remainingAccounts = accounts.filter((_, idx) => idx !== index);
+    if (remainingAccounts.length === 0) {
+      handleSignOut();
+      return;
+    }
+
+    const remainingTokens = remainingAccounts.map(acc => acc.token);
+    localStorage.setItem('bnx_auth_tokens', JSON.stringify(remainingTokens));
+
+    if (index === activeAccountIndex) {
+      localStorage.setItem('bnx_auth_token', remainingTokens[0]);
+      localStorage.setItem('bnx_active_token_index', '0');
+    } else {
+      const currentActiveToken = accounts[activeAccountIndex]?.token;
+      const newActiveIndex = remainingTokens.indexOf(currentActiveToken);
+      localStorage.setItem('bnx_active_token_index', String(newActiveIndex >= 0 ? newActiveIndex : 0));
+    }
+
+    window.location.reload();
+  };
+
   const handleManageAccount = () => {
     const activeUser = accounts[activeAccountIndex];
     if (activeUser && activeUser.token) {
@@ -554,12 +576,21 @@ export default function Navbar({ toggleMobileMenu }) {
                   <UserPlus size={20} className="text-gray-600 dark:text-gray-400" />
                   Add another account
                 </button>
+                {accounts.length > 1 && (
+                  <button 
+                    onClick={() => handleSignOutSingle(activeAccountIndex)}
+                    className="w-full text-left px-4 py-3 text-sm text-gray-900 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-2xl flex items-center gap-4 font-semibold transition-colors"
+                  >
+                    <LogOut size={20} className="text-gray-600 dark:text-gray-400" />
+                    Sign out of this account
+                  </button>
+                )}
                 <button 
                   onClick={handleSignOut}
                   className="w-full text-left px-4 py-3 text-sm text-gray-900 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-2xl flex items-center gap-4 font-semibold transition-colors"
                 >
                   <LogOut size={20} className="text-gray-600 dark:text-gray-400" />
-                  Sign out of all accounts
+                  {accounts.length > 1 ? 'Sign out of all accounts' : 'Sign out'}
                 </button>
               </div>
               
