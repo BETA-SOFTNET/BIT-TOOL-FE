@@ -13,6 +13,8 @@ import Weather from '../pages/Weather';
 // import News from '../pages/News';
 import Keyboard from '../pages/Keyboard';
 import AuthCallback from '../pages/AuthCallback';
+import PrivacyPolicy from '../pages/PrivacyPolicy';
+import TermsAndConditions from '../pages/TermsAndConditions';
 // import PrivateRoute from './PrivateRoute';
 
 export const router = createBrowserRouter([
@@ -31,6 +33,8 @@ export const router = createBrowserRouter([
       { path: '/keyboard', element: <Keyboard /> },
       { path: '/settings', element: <Settings /> },
       { path: '/auth', element: <AuthCallback /> },
+      { path: '/privacy-policy', element: <PrivacyPolicy /> },
+      { path: '/terms-and-conditions', element: <TermsAndConditions /> },
     ],
   },
 ]);

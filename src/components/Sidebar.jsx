@@ -105,6 +105,34 @@ export default function Sidebar({ isOpen, setIsOpen }) {
           <HelpCircle size={20} className="text-gray-400 dark:text-gray-500 group-hover:text-gray-600 dark:group-hover:text-gray-300 transition-colors" />
           <span className="font-medium">Help & Support</span>
         </a>
+
+        <div className="flex items-center justify-center gap-3 pt-2 text-xs text-gray-400 dark:text-gray-500">
+          <NavLink
+            to="/privacy-policy"
+            onClick={() => setIsOpen(false)}
+            className={({ isActive }) =>
+              clsx(
+                "hover:text-gray-700 dark:hover:text-gray-300 transition-colors",
+                isActive && "text-primary dark:text-blue-400 font-medium"
+              )
+            }
+          >
+            Privacy Policy
+          </NavLink>
+          <span>&bull;</span>
+          <NavLink
+            to="/terms-and-conditions"
+            onClick={() => setIsOpen(false)}
+            className={({ isActive }) =>
+              clsx(
+                "hover:text-gray-700 dark:hover:text-gray-300 transition-colors",
+                isActive && "text-primary dark:text-blue-400 font-medium"
+              )
+            }
+          >
+            Terms
+          </NavLink>
+        </div>
       </div>
     </aside>
   );
