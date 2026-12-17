@@ -11,7 +11,6 @@ const SEARCH_ITEMS = [
   { name: 'Calendar', path: '/calendar', icon: Calendar, category: 'Tool' },
   { name: 'Contacts', path: '/contacts', icon: Users, category: 'App' },
   { name: 'Notes', path: '/notes', icon: FileText, category: 'App' },
-  { name: 'Weather', path: '/weather', icon: Cloud, category: 'App' },
   { name: 'Keyboard', path: '/keyboard', icon: Keyboard, category: 'Tool' },
   { name: 'Settings', path: '/settings', icon: Settings, category: 'System' },
 ];
@@ -83,9 +82,24 @@ export default function Navbar({ toggleMobileMenu }) {
             calendarService.search('')
           ]);
 
-          const contacts = contactsRes.status === 'fulfilled' && contactsRes.value.data?.rows ? contactsRes.value.data.rows : [];
-          const notes = notesRes.status === 'fulfilled' && notesRes.value.data ? notesRes.value.data : [];
-          const calendar = calendarRes.status === 'fulfilled' && calendarRes.value.data ? calendarRes.value.data : [];
+          const rawContacts = contactsRes.status === 'fulfilled' ? contactsRes.value?.data?.rows ?? contactsRes.value?.data : [];
+          const rawNotes = notesRes.status === 'fulfilled' ? notesRes.value?.data?.rows ?? notesRes.value?.data : [];
+          const rawCalendar = calendarRes.status === 'fulfilled' ? calendarRes.value?.data : [];
+
+          const contacts = Array.isArray(rawContacts) ? rawContacts : [];
+          const notes = Array.isArray(rawNotes) ? rawNotes : [];
+          let calendar = [];
+          if (Array.isArray(rawCalendar)) {
+            calendar = rawCalendar;
+          } else if (rawCalendar && typeof rawCalendar === 'object') {
+            if (Array.isArray(rawCalendar.rows)) {
+              calendar = rawCalendar.rows;
+            } else {
+              const events = Array.isArray(rawCalendar.events) ? rawCalendar.events : [];
+              const reminders = Array.isArray(rawCalendar.reminders) ? rawCalendar.reminders : [];
+              calendar = [...events, ...reminders];
+            }
+          }
 
           setGlobalData({ contacts, notes, calendar });
           setIsGlobalDataLoaded(true);

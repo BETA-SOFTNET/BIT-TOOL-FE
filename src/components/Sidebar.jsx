@@ -26,7 +26,6 @@ const menuItems = [
   { path: '/contacts', name: 'Contacts', icon: Users },
   // { path: '/translator', name: 'Translator', icon: Languages },
   // { path: '/lens', name: 'Lens', icon: Camera },
-  { path: '/weather', name: 'Weather', icon: CloudRain },
   // { path: '/news', name: 'News Feed', icon: Newspaper },
   { path: '/keyboard', name: 'Keyboard', icon: KeyboardIcon },
 ];

@@ -19,7 +19,6 @@ const tools = [
   { path: '/contacts', name: 'Contacts', description: 'Address book', icon: Users, color: 'bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400' },
   { path: '/notes', name: 'Notes', description: 'Multilingual support', icon: StickyNote, color: 'bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400' },
   // { path: '/lens', name: 'Lens', description: 'Scan & recognize', icon: Camera, color: 'bg-pink-50 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400' },
-  { path: '/weather', name: 'Weather', description: 'Local forecasts', icon: CloudRain, color: 'bg-cyan-50 dark:bg-cyan-900/30 text-cyan-600 dark:text-cyan-400' },
   // { path: '/news', name: 'News Feed', description: 'Latest updates', icon: Newspaper, color: 'bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400' },
   { path: '/keyboard', name: 'Keyboard', description: 'Custom inputs', icon: KeyboardIcon, color: 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400' },
 ];

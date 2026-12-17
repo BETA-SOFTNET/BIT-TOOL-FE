@@ -9,7 +9,6 @@ import Contacts from '../pages/Contacts';
 import Notes from '../pages/Notes';
 // import Translator from '../pages/Translator';
 // import Lens from '../pages/Lens';
-import Weather from '../pages/Weather';
 // import News from '../pages/News';
 import Keyboard from '../pages/Keyboard';
 import AuthCallback from '../pages/AuthCallback';
@@ -28,7 +27,6 @@ export const router = createBrowserRouter([
       { path: '/contacts', element: <Contacts /> },
       { path: '/notes', element: <Notes /> },
       // { path: '/lens', element: <Lens /> },
-      { path: '/weather', element: <Weather /> },
       // { path: '/news', element: <News /> },
       { path: '/keyboard', element: <Keyboard /> },
       { path: '/settings', element: <Settings /> },

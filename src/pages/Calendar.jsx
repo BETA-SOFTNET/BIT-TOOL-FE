@@ -252,17 +252,20 @@ export default function Calendar() {
 
   const eventMutation = useMutation({
     mutationFn: (data) => editingItem ? calendarService.updateEvent(editingItem.data.id, data) : calendarService.createEvent(data),
-    onSuccess: () => { invalidateMonth(); closeModal(); }
+    onSuccess: () => { invalidateMonth(); closeModal(); },
+    onError: (err) => { alert(err?.message || 'Failed to save event'); }
   });
   
   const noteMutation = useMutation({
     mutationFn: (data) => editingItem ? calendarService.updateNote(editingItem.data.id, data) : calendarService.createNote(data),
-    onSuccess: () => { invalidateMonth(); closeModal(); }
+    onSuccess: () => { invalidateMonth(); closeModal(); },
+    onError: (err) => { alert(err?.message || 'Failed to save note'); }
   });
   
   const reminderMutation = useMutation({
     mutationFn: (data) => editingItem ? calendarService.updateReminder(editingItem.data.id, data) : calendarService.createReminder(data),
-    onSuccess: () => { invalidateMonth(); closeModal(); }
+    onSuccess: () => { invalidateMonth(); closeModal(); },
+    onError: (err) => { alert(err?.message || 'Failed to save reminder'); }
   });
 
   const deleteMutation = useMutation({
@@ -271,7 +274,8 @@ export default function Calendar() {
       if (type === 'note') return calendarService.deleteNote(id);
       if (type === 'reminder') return calendarService.deleteReminder(id);
     },
-    onSuccess: () => { invalidateMonth(); closeModal(); }
+    onSuccess: () => { invalidateMonth(); closeModal(); },
+    onError: (err) => { alert(err?.message || 'Failed to delete item'); }
   });
 
   const completeReminderMutation = useMutation({
@@ -285,9 +289,10 @@ export default function Calendar() {
 
     const basePayload = { title, categoryId: categoryId || null };
     const getLocalDateObj = (dateStr, timeStr) => {
-      const [y, m, d] = dateStr.split('-');
-      const [hr, min] = timeStr.split(':');
-      return new Date(y, m - 1, d, hr, min, 0);
+      const [y, m, d] = (dateStr || '').split('-').map(Number);
+      const [hr, min] = (timeStr || '09:00').split(':').map(Number);
+      const dt = new Date(y, (m || 1) - 1, d || 1, Number.isFinite(hr) ? hr : 9, Number.isFinite(min) ? min : 0, 0);
+      return Number.isNaN(dt.getTime()) ? new Date() : dt;
     };
 
     if (activeTab === 'event') {
@@ -805,9 +810,10 @@ export default function Calendar() {
                     <button 
                       type="button" 
                       onClick={handleDelete}
-                      className="px-5 py-2.5 text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/50 font-bold rounded-xl transition-colors text-sm"
+                      disabled={deleteMutation.isPending}
+                      className="px-5 py-2.5 text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/50 font-bold rounded-xl transition-colors text-sm disabled:opacity-50"
                     >
-                      Delete
+                      {deleteMutation.isPending ? 'Deleting...' : 'Delete'}
                     </button>
                   )}
                   <div className="flex-1"></div>
@@ -820,9 +826,10 @@ export default function Calendar() {
                   </button>
                   <button 
                     type="submit" 
-                    className="px-6 py-2.5 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-colors shadow-sm shadow-blue-200 dark:shadow-none text-sm flex items-center gap-2"
+                    disabled={eventMutation.isPending || noteMutation.isPending || reminderMutation.isPending}
+                    className="px-6 py-2.5 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-colors shadow-sm shadow-blue-200 dark:shadow-none text-sm flex items-center gap-2 disabled:opacity-50"
                   >
-                    Save {activeTab}
+                    {(eventMutation.isPending || noteMutation.isPending || reminderMutation.isPending) ? 'Saving...' : `Save ${activeTab}`}
                   </button>
                 </div>
               </form>
