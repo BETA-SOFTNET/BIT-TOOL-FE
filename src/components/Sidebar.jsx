@@ -100,10 +100,31 @@ export default function Sidebar({ isOpen, setIsOpen }) {
           )}
         </NavLink>
 
-        <a href="#" className="flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100">
-          <HelpCircle size={20} className="text-gray-400 dark:text-gray-500 group-hover:text-gray-600 dark:group-hover:text-gray-300 transition-colors" />
-          <span className="font-medium">Help & Support</span>
-        </a>
+        <NavLink
+          to="/help-support"
+          onClick={() => setIsOpen(false)}
+          className={({ isActive }) =>
+            clsx(
+              "flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group",
+              isActive
+                ? "bg-primary/10 dark:bg-blue-500/20 text-primary dark:text-blue-400 font-semibold"
+                : "text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100"
+            )
+          }
+        >
+          {({ isActive }) => (
+            <>
+              <HelpCircle
+                size={20}
+                className={clsx(
+                  "transition-colors",
+                  isActive ? "text-primary dark:text-blue-400" : "text-gray-400 dark:text-gray-500 group-hover:text-gray-600 dark:group-hover:text-gray-300"
+                )}
+              />
+              <span className="font-medium">Help & Support</span>
+            </>
+          )}
+        </NavLink>
 
         <div className="flex items-center justify-center gap-3 pt-2 text-xs text-gray-400 dark:text-gray-500">
           <NavLink
