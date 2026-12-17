@@ -1629,7 +1629,7 @@ export function CalcPopover({ isInline = false, onCloseInline } = {}) {
                                         initial={{ height: 0, opacity: 0 }}
                                         animate={{ height: 'auto', opacity: 1 }}
                                         exit={{ height: 0, opacity: 0 }}
-                                        style={{ background: 'linear-gradient(180deg, #F8FAFF 0%, #F0F4FF 100%)', padding: '10px 10px 8px 10px', borderBottom: '1px solid #E0E7FF', overflow: 'hidden' }}
+                                        style={{ background: 'linear-gradient(180deg, #F8FAFF 0%, #F0F4FF 100%)', padding: '10px 10px 8px 10px', borderBottom: '1px solid #E0E7FF', overflow: 'visible', flexShrink: 0 }}
                                     >
                                         {/* Panel header */}
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>

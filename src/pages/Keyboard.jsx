@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Copy, Check, Delete, ChevronUp } from 'lucide-react';
+import { Copy, Check, Delete, ChevronUp, Smile } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 // Layouts based on iOS / iPadOS
@@ -8,25 +8,31 @@ const layouts = {
     ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
     ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'],
     ['shift', 'z', 'x', 'c', 'v', 'b', 'n', 'm', 'delete'],
-    ['123', 'space', 'return']
+    ['123', 'emoji', 'space', 'return']
   ],
   uppercase: [
     ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
     ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
     ['shift', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', 'delete'],
-    ['123', 'space', 'return']
+    ['123', 'emoji', 'space', 'return']
   ],
   numbers: [
     ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'],
     ['-', '/', ':', ';', '(', ')', '$', '&', '@', '"'],
     ['#+=', '.', ',', '?', '!', "'", 'delete'],
-    ['ABC', 'space', 'return']
+    ['ABC', 'emoji', 'space', 'return']
   ],
   symbols: [
     ['[', ']', '{', '}', '#', '%', '^', '*', '+', '='],
     ['_', '\\', '|', '~', '<', '>', '€', '£', '¥', '•'],
     ['123', '.', ',', '?', '!', "'", 'delete'],
-    ['ABC', 'space', 'return']
+    ['ABC', 'emoji', 'space', 'return']
+  ],
+  emoji: [
+    ['😀', '😂', '😍', '🥰', '😎', '🤔', '😭', '😡', '🥳', '🤩'],
+    ['👍', '👎', '👏', '🙏', '🔥', '✨', '❤️', '💯', '🎉', '✅'],
+    ['😊', '🙌', '🤝', '💡', '⚡', '🚀', '📌', '📝', 'delete'],
+    ['ABC', 'emoji', 'space', 'return']
   ]
 };
 
@@ -105,6 +111,9 @@ export default function Keyboard() {
       case '123':
         setLayoutName('numbers');
         break;
+      case 'emoji':
+        setLayoutName(prev => prev === 'emoji' ? 'lowercase' : 'emoji');
+        break;
       case 'ABC':
         setLayoutName(capsLock ? 'uppercase' : 'lowercase');
         break;
@@ -161,6 +170,9 @@ export default function Keyboard() {
       keyLabel = 'return';
       widthClass = 'flex-[1.5] max-w-[140px]';
       colorClass = 'bg-blue-600 text-white hover:bg-blue-700 shadow-sm border-b border-blue-800';
+    } else if (key === 'emoji') {
+      keyLabel = <Smile size={20} strokeWidth={2.2} />;
+      customClasses = `flex-[0.8] bg-[#aeb3be] dark:bg-gray-600 text-gray-900 dark:text-gray-100 text-[15px] font-medium ${layoutName === 'emoji' ? '!bg-blue-500 !text-white' : ''}`;
     } else if (['123', 'ABC', '#+='].includes(key)) {
       widthClass = 'w-[15%] max-w-[110px]';
       colorClass = 'bg-[#B3B9C5] dark:bg-gray-700 text-gray-900 dark:text-gray-200 hover:bg-[#A3A9B5] dark:hover:bg-gray-600 shadow-sm border-b border-gray-400 dark:border-gray-800';
