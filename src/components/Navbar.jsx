@@ -512,7 +512,7 @@ export default function Navbar({ toggleMobileMenu }) {
             />
             
             <div className="hidden md:block text-left">
-              <p className="text-sm font-medium text-gray-700 dark:text-gray-200 capitalize leading-tight">{activeUser.name}</p>
+              <p className="text-sm font-medium text-gray-700 dark:text-gray-200  leading-tight">{activeUser.name}</p>
             </div>
             
             <ChevronDown size={16} className="text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:group-hover:text-gray-200 group-hover:rotate-180 transition-all duration-200 hidden md:block" />
