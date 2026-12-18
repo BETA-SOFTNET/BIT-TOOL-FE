@@ -101,7 +101,7 @@ export default function Sidebar({ isOpen, setIsOpen }) {
           )}
         </NavLink>
 
-        <NavLink
+        {/* <NavLink
           to="/admin"
           onClick={() => setIsOpen(false)}
           className={({ isActive }) =>
@@ -125,7 +125,7 @@ export default function Sidebar({ isOpen, setIsOpen }) {
               <span className="font-medium">Admin</span>
             </>
           )}
-        </NavLink>
+        </NavLink> */}
 
         <NavLink
           to="/help-support"
