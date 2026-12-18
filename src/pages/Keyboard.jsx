@@ -88,7 +88,13 @@ export default function Keyboard() {
   const handleKeyPress = (key) => {
     switch (key) {
       case 'delete':
-        setText(prev => prev.slice(0, -1));
+        setText(prev => {
+          if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+            const segments = Array.from(new Intl.Segmenter().segment(prev), s => s.segment);
+            return segments.slice(0, -1).join('');
+          }
+          return Array.from(prev).slice(0, -1).join('');
+        });
         break;
       case 'space':
         setText(prev => prev + ' ');

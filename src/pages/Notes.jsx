@@ -191,14 +191,9 @@ export default function Notes() {
     }
   };
 
-  // Handle click outside to save new note
+  // Handle click outside edit modal
   useEffect(() => {
     const handleClickOutside = (e) => {
-      if (takeNoteRef.current && !takeNoteRef.current.contains(e.target)) {
-        if (isTakingNote) {
-          handleSaveNote();
-        }
-      }
       if (editModalRef.current && !editModalRef.current.contains(e.target)) {
         if (editingNote) {
           handleSaveEdit();
@@ -207,7 +202,7 @@ export default function Notes() {
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [isTakingNote, newNote, createMutation, editingNote, updateMutation]);
+  }, [editingNote, updateMutation]);
 
   const handleColorChange = (e, noteId, color) => {
     e.stopPropagation();
