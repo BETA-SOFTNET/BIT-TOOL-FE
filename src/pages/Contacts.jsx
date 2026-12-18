@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Users, Plus, Search, Edit2, Trash2, Mail, Phone, Briefcase, X, Loader2, AlertCircle } from 'lucide-react';
 import { contactService } from '../services/contactService';
-import BitToolLogo from '../assets/BIT-TOOL-2.png';
+import BitToolLogo from '../assets/BIT-TOOL-4.png';
 import CliksBusinessLogo from '../assets/cliks-business.png';
 import CliksLogo from '../assets/cliks.png';
 import BnxMailIcon from '../assets/bnx-mail.png';
