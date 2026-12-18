@@ -15,6 +15,7 @@ import AuthCallback from '../pages/AuthCallback';
 import PrivacyPolicy from '../pages/PrivacyPolicy';
 import TermsAndConditions from '../pages/TermsAndConditions';
 import HelpSupport from '../pages/HelpSupport';
+import Admin from '../pages/Admin';
 // import PrivateRoute from './PrivateRoute';
 
 export const router = createBrowserRouter([
@@ -35,6 +36,7 @@ export const router = createBrowserRouter([
       { path: '/privacy-policy', element: <PrivacyPolicy /> },
       { path: '/terms-and-conditions', element: <TermsAndConditions /> },
       { path: '/help-support', element: <HelpSupport /> },
+      { path: '/admin', element: <Admin /> },
     ],
   },
 ]);

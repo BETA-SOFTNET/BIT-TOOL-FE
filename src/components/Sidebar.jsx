@@ -13,7 +13,8 @@ import {
   Keyboard as KeyboardIcon, 
   Settings as SettingsIcon,
   X,
-  HelpCircle
+  HelpCircle,
+  ShieldCheck
 } from 'lucide-react';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -96,6 +97,32 @@ export default function Sidebar({ isOpen, setIsOpen }) {
                 )} 
               />
               Settings
+            </>
+          )}
+        </NavLink>
+
+        <NavLink
+          to="/admin"
+          onClick={() => setIsOpen(false)}
+          className={({ isActive }) =>
+            clsx(
+              "flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group",
+              isActive
+                ? "bg-primary/10 dark:bg-blue-500/20 text-primary dark:text-blue-400 font-semibold"
+                : "text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100"
+            )
+          }
+        >
+          {({ isActive }) => (
+            <>
+              <ShieldCheck
+                size={20}
+                className={clsx(
+                  "transition-colors",
+                  isActive ? "text-primary dark:text-blue-400" : "text-gray-400 dark:text-gray-500 group-hover:text-gray-600 dark:group-hover:text-gray-300"
+                )}
+              />
+              <span className="font-medium">Admin</span>
             </>
           )}
         </NavLink>

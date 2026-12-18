@@ -47,4 +47,27 @@ export const supportService = {
     });
     return handleResponse(response);
   },
+
+  getAllTickets: async (params = {}) => {
+    const url = new URL(`${BASE_URL}/admin/tickets`);
+    Object.entries(params).forEach(([key, value]) => {
+      if (value && value !== 'all') {
+        url.searchParams.append(key, value);
+      }
+    });
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: getHeaders(),
+    });
+    return handleResponse(response);
+  },
+
+  updateTicketStatus: async (id, status) => {
+    const response = await fetch(`${BASE_URL}/admin/tickets/${id}/status`, {
+      method: 'PATCH',
+      headers: getHeaders(),
+      body: JSON.stringify({ status }),
+    });
+    return handleResponse(response);
+  },
 };
