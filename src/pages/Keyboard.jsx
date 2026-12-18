@@ -172,7 +172,8 @@ export default function Keyboard() {
       colorClass = 'bg-blue-600 text-white hover:bg-blue-700 shadow-sm border-b border-blue-800';
     } else if (key === 'emoji') {
       keyLabel = <Smile size={20} strokeWidth={2.2} />;
-      customClasses = `flex-[0.8] bg-[#aeb3be] dark:bg-gray-600 text-gray-900 dark:text-gray-100 text-[15px] font-medium ${layoutName === 'emoji' ? '!bg-blue-500 !text-white' : ''}`;
+      widthClass = 'flex-[0.8]';
+      colorClass = `bg-[#aeb3be] dark:bg-gray-600 text-gray-900 dark:text-gray-100 text-[15px] font-medium ${layoutName === 'emoji' ? '!bg-blue-500 !text-white' : ''}`;
     } else if (['123', 'ABC', '#+='].includes(key)) {
       widthClass = 'w-[15%] max-w-[110px]';
       colorClass = 'bg-[#B3B9C5] dark:bg-gray-700 text-gray-900 dark:text-gray-200 hover:bg-[#A3A9B5] dark:hover:bg-gray-600 shadow-sm border-b border-gray-400 dark:border-gray-800';
