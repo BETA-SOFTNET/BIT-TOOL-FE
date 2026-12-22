@@ -1,68 +1,57 @@
-name: Build and Deploy BIT Tool FE
+name: Deploy bittool FE (production)
 
 on:
   push:
-    branches:
-      - main
-
+    branches: [production]
   workflow_dispatch:
 
-env:
-  IMAGE_NAME: ghcr.io/betasoftnet-png/bit-tool-fe
+permissions: {}
+
+concurrency:
+  group: bittool-fe-prod
+  cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  deploy:
     runs-on: ubuntu-latest
-
-    permissions:
-      contents: read
-      packages: write
-
+    timeout-minutes: 25
+    env:
+      COOLIFY_URL: http://151.185.32.189:8000
+      COOLIFY_TOKEN: ${{ secrets.COOLIFY_FE_PROD_BITTOOL_TOKEN }}
+      COOLIFY_UUID: pxxlzg2yyxbrqont6rib9fvp
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Deploy and wait for result
+        run: |
+          # remove stray spaces and line breaks from the secrets
+          url=$(printf '%s' "$COOLIFY_URL" | tr -d '[:space:]')
+          token=$(printf '%s' "$COOLIFY_TOKEN" | tr -d '[:space:]')
+          uuid=$(printf '%s' "$COOLIFY_UUID" | tr -d '[:space:]')
+          url="${url%/}"
 
-      - name: Log in to GHCR
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          fail() { echo "::error::$1"; exit 1; }
+          [[ "$url" =~ ^https?://[A-Za-z0-9.-]+(:[0-9]+)?$ ]] || fail "URL secret must look like http://host:8000 (no quotes, no path)"
+          [[ "$uuid" =~ ^[a-z0-9]+$ ]] || fail "UUID secret is empty or has extra characters"
+          [ -n "$token" ] || fail "Token secret is empty"
 
-      - name: Build and push Docker image
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: |
-            ${{ env.IMAGE_NAME }}:latest
-            ${{ env.IMAGE_NAME }}:${{ github.sha }}
-          build-args: |
-            VITE_CALCULATOR_API_BASE_URL=${{ secrets.VITE_CALCULATOR_API_BASE_URL }}
-            VITE_AUTH_API_BASE_URL=${{ secrets.VITE_AUTH_API_BASE_URL }}
-            VITE_CONTACT_API_BASE_URL=${{ secrets.VITE_CONTACT_API_BASE_URL }}
-            VITE_NOTES_API_BASE_URL=${{ secrets.VITE_NOTES_API_BASE_URL }}
-            VITE_API_BASE_URL=${{ secrets.VITE_API_BASE_URL }}
+          api="$url/api/v1"
+          auth="Authorization: Bearer $token"
 
-      - name: Deploy to server
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: 204.168.244.118
-          username: root
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          script: |
-            set -e
+          response=$(curl --fail-with-body -sS --max-time 30 -X POST -H "$auth" \
+            "$api/deploy?uuid=$uuid&force=false") || fail "Deploy request failed: $response"
 
-            cd /var/www/BIT-TOOL-FE
+          id=$(echo "$response" | jq -r '.deployments[0].deployment_uuid // empty')
+          [ -n "$id" ] || fail "No deployment started: $response"
+          echo "Deployment $id started"
 
-            echo "Logging in to GHCR..."
-            echo "${{ secrets.GHCR_READ_TOKEN }}" | docker login ghcr.io -u betasoftnet-png --password-stdin
+          for i in 1 2 3 4 5; do
+            sleep 60
+            status=$(curl -fsS --max-time 30 -H "$auth" "$api/deployments/$id" \
+              | jq -r '.status // empty') || status=""
+            echo "Check $i of 5: ${status:-unknown}"
+            case "$status" in
+              finished) exit 0 ;;
+              failed|cancelled*) fail "Deployment $status" ;;
+            esac
+          done
 
-            echo "Pulling latest Docker image..."
-            docker compose pull
-
-            echo "Starting Docker container..."
-            docker compose up -d --force-recreate
-
-            echo "Deployment completed."
-            docker ps --filter name=bit-tool-fe
+          fail "Still not finished after 5 checks. See the deployment log in Coolify"
